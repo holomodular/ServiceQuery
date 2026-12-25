@@ -3,6 +3,7 @@ using Azure.Data.Tables;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace ServiceQuery
@@ -170,8 +171,9 @@ namespace ServiceQuery
         /// <param name="tableClient"></param>
         /// <param name="serviceQueryOptions"></param>
         /// <param name="azureDataTablesOptions"></param>
+        /// <param name="cancellationToken"></param>
         /// <returns></returns>
-        public static async Task<ServiceQueryResponse<T>> ExecuteAsync<T>(this IServiceQuery serviceQuery, TableClient tableClient, ServiceQueryOptions serviceQueryOptions = null, AzureDataTablesOptions azureDataTablesOptions = null)
+        public static async Task<ServiceQueryResponse<T>> ExecuteAsync<T>(this IServiceQuery serviceQuery, TableClient tableClient, ServiceQueryOptions serviceQueryOptions = null, AzureDataTablesOptions azureDataTablesOptions = null, CancellationToken cancellationToken = default)
             where T : class, ITableEntity
         {
             if (tableClient == null)
@@ -207,9 +209,9 @@ namespace ServiceQuery
                 if (returnAllRecords)
                     whereExp = null;
                 if (whereExp != null)
-                    pagableResult = tableClient.QueryAsync<T>(whereExp, pageSize, selectProperties);
+                    pagableResult = tableClient.QueryAsync<T>(whereExp, pageSize, selectProperties, cancellationToken);
                 else
-                    pagableResult = tableClient.QueryAsync<T>(maxPerPage: pageSize, select: selectProperties);
+                    pagableResult = tableClient.QueryAsync<T>(maxPerPage: pageSize, select: selectProperties, cancellationToken: cancellationToken);
 
                 // Determine if we need to download all records for result set
                 if (serviceQuery.Filters != null && serviceQuery.Filters.Where(x => x.FilterType == ServiceQueryFilterType.Aggregate).Any())

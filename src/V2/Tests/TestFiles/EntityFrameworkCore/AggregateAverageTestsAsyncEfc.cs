@@ -48,11 +48,11 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.BoolVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // ByteArray
@@ -60,33 +60,33 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.ByteArrayVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Byte
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.ByteVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Char
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.CharVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             if (ValidateDateTimeOffset)
@@ -95,11 +95,11 @@
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.DateTimeOffsetVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -108,11 +108,11 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.DateOnlyVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 #endif
 
@@ -120,71 +120,71 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.DateTimeVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Decimal
             if (ValidateDecimal)
             {
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.DecimalVal)).Build();
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == (double)6 / 4);
-                response = await serviceQuery.ExecuteAsync<T>(sourceQueryable);
+                response = await serviceQuery.ExecuteAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(response.Aggregate == (double)6 / 4);
             }
 
             // Double
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.DoubleVal)).Build();
-            result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == (double)6 / 4);
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.DoubleVal)).Build();
-            response = await serviceQuery.ExecuteAsync<T>(sourceQueryable);
+            response = await serviceQuery.ExecuteAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == (double)6 / 4);
 
             // Float
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.FloatVal)).Build();
-            result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == (double)6 / 4);
-            response = await serviceQuery.ExecuteAsync<T>(sourceQueryable);
+            response = await serviceQuery.ExecuteAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == (double)6 / 4);
 
             // Guid
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.GuidVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             if (CosmosIntLongRounding)
             {
                 // Int
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.IntVal)).Build();
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == Math.Round((double)6 / 4));
 
                 // Long
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.LongVal)).Build();
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == Math.Round((double)6 / 4));
             }
             else
             {
                 // Int
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.IntVal)).Build();
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == (double)6 / 4);
 
                 // Long
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.LongVal)).Build();
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == (double)6 / 4);
             }
 
@@ -192,38 +192,38 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.SByteVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Short
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.ShortVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Single
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.SingleVal)).Build();
-            result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == (double)6 / 4);
 
             // String
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.StringVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
 #if NET6_0_OR_GREATER
@@ -231,11 +231,11 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.TimeOnlyVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 #endif
 
@@ -245,11 +245,11 @@
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.TimeSpanVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -260,11 +260,11 @@
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.UInt128Val)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 #endif
@@ -275,11 +275,11 @@
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.UInt64Val)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -287,22 +287,22 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.UInt32Val)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // UInt16
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.UInt16Val)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
         }
 
@@ -317,11 +317,11 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.BoolVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // ByteArray
@@ -329,33 +329,33 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.ByteArrayVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Byte
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.ByteVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Char
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.CharVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             if (ValidateDateTimeOffset)
@@ -364,11 +364,11 @@
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.DateTimeOffsetVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -378,11 +378,11 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.DateOnlyVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 #endif
 
@@ -390,62 +390,62 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.DateTimeVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Decimal
             if (ValidateDecimal)
             {
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.DecimalVal)).Build();
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == (double)6 / 4);
             }
 
             // Double
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.DoubleVal)).Build();
-            result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == (double)6 / 4);
-            result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == (double)6 / 4);
 
             // Float
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.FloatVal)).Build();
-            result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == (double)6 / 4);
 
             // Guid
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.GuidVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             if (CosmosIntLongRounding)
             {
                 // Int
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.IntVal)).Build();
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == Math.Round((double)6 / 4));
 
                 // Long
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.LongVal)).Build();
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == Math.Round((double)6 / 4));
             }
             else
             {
                 // Int
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.IntVal)).Build();
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == (double)6 / 4);
 
                 // Long
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.LongVal)).Build();
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == (double)6 / 4);
             }
 
@@ -453,38 +453,38 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.SByteVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Short
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.ShortVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Single
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.SingleVal)).Build();
-            result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == (double)6 / 4);
 
             // String
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.StringVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
 #if NET6_0_OR_GREATER
@@ -493,11 +493,11 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.TimeOnlyVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 #endif
 
@@ -507,11 +507,11 @@
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.TimeSpanVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -523,11 +523,11 @@
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.UInt128Val)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 #endif
@@ -538,11 +538,11 @@
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.UInt64Val)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -550,22 +550,22 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.UInt32Val)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // UInt16
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.UInt16Val)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
         }
 
@@ -580,11 +580,11 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullBoolVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // ByteArray
@@ -592,21 +592,21 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullByteArrayVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Byte
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullByteVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Char
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullCharVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             if (ValidateDateTimeOffset)
@@ -615,7 +615,7 @@
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullDateTimeOffsetVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -624,7 +624,7 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullDateOnlyVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 #endif
 
@@ -632,7 +632,7 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullDateTimeVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Decimal
@@ -643,13 +643,13 @@
                     await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                     {
                         serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullDecimalVal)).Build();
-                        result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                        result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                     });
                 }
                 else
                 {
                     serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullDecimalVal)).Build();
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                     Assert.True(result == null);
                 }
             }
@@ -660,15 +660,15 @@
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
                     serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullDoubleVal)).Build();
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
             else
             {
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullDoubleVal)).Build();
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
             }
 
@@ -678,13 +678,13 @@
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
                     serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullFloatVal)).Build();
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
             else
             {
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullFloatVal)).Build();
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
             }
 
@@ -692,7 +692,7 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullGuidVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Int
@@ -702,13 +702,13 @@
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
                     serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullIntVal)).Build();
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
             else
             {
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullIntVal)).Build();
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
             }
 
@@ -720,13 +720,13 @@
                     await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                     {
                         serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullLongVal)).Build();
-                        result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                        result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                     });
                 }
                 else
                 {
                     serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullLongVal)).Build();
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                     Assert.True(result == null);
                 }
             }
@@ -735,14 +735,14 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullSByteVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Short
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullShortVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Single
@@ -751,20 +751,20 @@
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
                     serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullSingleVal)).Build();
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
             else
             {
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullSingleVal)).Build();
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
             }
             // String
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullStringVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
 #if NET6_0_OR_GREATER
@@ -772,7 +772,7 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullTimeOnlyVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 #endif
 
@@ -782,7 +782,7 @@
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullTimeSpanVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -793,7 +793,7 @@
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullUInt128Val)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 #endif
@@ -804,7 +804,7 @@
                 serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullUInt64Val)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -812,14 +812,14 @@
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullUInt32Val)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // UInt16
             serviceQuery = ServiceQueryBuilder.New().Average(nameof(TestClass.NullUInt16Val)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
         }
 
@@ -834,11 +834,11 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullBoolVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // ByteArray
@@ -846,21 +846,21 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullByteArrayVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Byte
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullByteVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Char
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullCharVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             if (ValidateDateTimeOffset)
@@ -869,7 +869,7 @@
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullDateTimeOffsetVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -878,7 +878,7 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullDateOnlyVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 #endif
 
@@ -886,7 +886,7 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullDateTimeVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Decimal
@@ -897,13 +897,13 @@
                     await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                     {
                         serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullDecimalVal)).Build();
-                        result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                        result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                     });
                 }
                 else
                 {
                     serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullDecimalVal)).Build();
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                     Assert.True(result == null);
                 }
             }
@@ -914,15 +914,15 @@
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
                     serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullDoubleVal)).Build();
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
             else
             {
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullDoubleVal)).Build();
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
             }
 
@@ -932,13 +932,13 @@
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
                     serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullFloatVal)).Build();
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
             else
             {
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullFloatVal)).Build();
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
             }
 
@@ -946,7 +946,7 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullGuidVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Int
@@ -955,13 +955,13 @@
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
                     serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullIntVal)).Build();
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
             else
             {
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullIntVal)).Build();
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
             }
 
@@ -973,13 +973,13 @@
                     await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                     {
                         serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullLongVal)).Build();
-                        result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                        result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                     });
                 }
                 else
                 {
                     serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullLongVal)).Build();
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                     Assert.True(result == null);
                 }
             }
@@ -988,14 +988,14 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullSByteVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Short
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullShortVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Single
@@ -1004,13 +1004,13 @@
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
                     serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullSingleVal)).Build();
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
             else
             {
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullSingleVal)).Build();
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
             }
 
@@ -1018,7 +1018,7 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullStringVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
 #if NET6_0_OR_GREATER
@@ -1026,7 +1026,7 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullTimeOnlyVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 #endif
 
@@ -1036,7 +1036,7 @@
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullTimeSpanVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -1047,7 +1047,7 @@
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullUInt128Val)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 #endif
@@ -1058,7 +1058,7 @@
                 serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullUInt64Val)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -1066,14 +1066,14 @@
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullUInt32Val)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // UInt16
             serviceQuery = ServiceQueryRequestBuilder.New().Average(nameof(TestClass.NullUInt16Val)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().ExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
         }
     }

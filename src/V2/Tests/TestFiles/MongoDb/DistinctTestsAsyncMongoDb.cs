@@ -41,10 +41,10 @@ namespace ServiceQuery.Xunit
             // No Equals() and GetHashcode() overrides on class
             serviceQuery = ServiceQueryBuilder.New().Select(nameof(TestClass.SharedParentKey)).Distinct().Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
         }
@@ -62,10 +62,10 @@ namespace ServiceQuery.Xunit
             // No Equals() and GetHashcode() overrides on class
             serviceQuery = ServiceQueryRequestBuilder.New().Select(nameof(TestClass.SharedParentKey)).Distinct().Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
         }
@@ -84,10 +84,10 @@ namespace ServiceQuery.Xunit
             // No Equals() and GetHashcode() overrides on class
             serviceQuery = ServiceQueryBuilder.New().Select(nameof(TestClass.SharedParentKey)).Distinct().Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
         }
@@ -103,10 +103,10 @@ namespace ServiceQuery.Xunit
             // No Equals() and GetHashcode() overrides on class
             serviceQuery = ServiceQueryRequestBuilder.New().Select(nameof(TestClass.SharedParentKey)).Distinct().Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
         }

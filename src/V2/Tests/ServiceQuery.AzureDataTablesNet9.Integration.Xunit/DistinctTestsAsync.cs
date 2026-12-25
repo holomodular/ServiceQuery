@@ -41,7 +41,7 @@ namespace ServiceQuery.Xunit.Integration
             // NOT SUPPORTED
 
             serviceQuery = ServiceQueryBuilder.New().Select(nameof(TestClass.SharedParentKey)).Distinct().Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.List.Count == 4);
         }
 
@@ -57,7 +57,7 @@ namespace ServiceQuery.Xunit.Integration
             // NOT SUPPORTED
 
             serviceQuery = ServiceQueryRequestBuilder.New().Select(nameof(TestClass.SharedParentKey)).Distinct().Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.List.Count == 4);
         }
     }

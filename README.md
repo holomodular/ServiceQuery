@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/holomodular/ServiceQuery/main/Logo.png" title="ServiceQuery Logo" width="250"/>
+![ServiceQuery Logo](https://raw.githubusercontent.com/holomodular/ServiceQuery/main/Logo.png) 
 
 [![NuGet version](https://badge.fury.io/nu/ServiceQuery.svg)](https://badge.fury.io/nu/ServiceQuery)
 ![badge](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/holomodular-support/5a0fab9a9341bb94e27da49a1e89fd03/raw/servicequery-codecoverage.json)

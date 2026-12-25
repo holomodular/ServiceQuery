@@ -153,7 +153,7 @@ namespace ServiceQuery.Xunit.Integration
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
             Assert.Throws<NotSupportedException>(() =>
             {
-                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             });
             //testList = new List<AzureDataTablesTestClass>();
             //    await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
@@ -335,7 +335,7 @@ namespace ServiceQuery.Xunit.Integration
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
             Assert.Throws<NotSupportedException>(() =>
             {
-                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             });
             //testList = new List<AzureDataTablesTestClass>();
             //    await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
@@ -517,7 +517,7 @@ namespace ServiceQuery.Xunit.Integration
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
             Assert.Throws<NotSupportedException>(() =>
             {
-                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             });
             //testList = new List<AzureDataTablesTestClass>();
             //    await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
@@ -699,7 +699,7 @@ namespace ServiceQuery.Xunit.Integration
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
             Assert.Throws<NotSupportedException>(() =>
             {
-                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             });
             //testList = new List<AzureDataTablesTestClass>();
             //    await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())

@@ -1,4 +1,5 @@
 ﻿using Azure.Data.Tables;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace ServiceQuery
@@ -35,15 +36,16 @@ namespace ServiceQuery
         /// <param name="tableClient"></param>
         /// <param name="serviceQueryOptions"></param>
         /// <param name="azureDataTablesOptions"></param>
+        /// <param name="cancellationToken"></param>
         /// <returns></returns>
-        public static async Task<ServiceQueryResponse<T>> ExecuteAsync<T>(this IServiceQueryRequest serviceQueryRequest, TableClient tableClient, ServiceQueryOptions serviceQueryOptions = null, AzureDataTablesOptions azureDataTablesOptions = null)
+        public static async Task<ServiceQueryResponse<T>> ExecuteAsync<T>(this IServiceQueryRequest serviceQueryRequest, TableClient tableClient, ServiceQueryOptions serviceQueryOptions = null, AzureDataTablesOptions azureDataTablesOptions = null, CancellationToken cancellationToken = default)
             where T : class, ITableEntity
         {
             if (tableClient == null)
                 return null;
 
             var serviceQuery = serviceQueryRequest.GetServiceQuery();
-            return await serviceQuery.ExecuteAsync<T>(tableClient, serviceQueryOptions, azureDataTablesOptions);
+            return await serviceQuery.ExecuteAsync<T>(tableClient, serviceQueryOptions, azureDataTablesOptions, cancellationToken);
         }
     }
 }

@@ -57,7 +57,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             //// Char
@@ -66,7 +66,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             if (ValidateDateTimeOffset)
@@ -144,7 +144,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             // Short
@@ -153,7 +153,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             // Single
@@ -170,7 +170,7 @@ namespace ServiceQuery.Xunit.Integration
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             Assert.Throws<NotSupportedException>(() =>
             {
-                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             });
 
             //            if (ValidateTimeSpan)
@@ -181,7 +181,7 @@ namespace ServiceQuery.Xunit.Integration
             //                predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //                Assert.Throws<NotSupportedException>(() =>
             //                {
-            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //                });
             //            }
             //#if NET7_0
@@ -193,7 +193,7 @@ namespace ServiceQuery.Xunit.Integration
             //                predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //                Assert.Throws<NotSupportedException>(() =>
             //                {
-            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //                });
             //            }
             //#endif
@@ -205,7 +205,7 @@ namespace ServiceQuery.Xunit.Integration
             //                predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //                Assert.Throws<NotSupportedException>(() =>
             //                {
-            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //                });
             //            }
 
@@ -215,7 +215,7 @@ namespace ServiceQuery.Xunit.Integration
             //            predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //            Assert.Throws<NotSupportedException>(() =>
             //            {
-            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //            });
 
             //            // UInt16
@@ -224,7 +224,7 @@ namespace ServiceQuery.Xunit.Integration
             //            predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //            Assert.Throws<NotSupportedException>(() =>
             //            {
-            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //            });
         }
 
@@ -260,7 +260,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             //// Char
@@ -269,7 +269,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             if (ValidateDateTimeOffset)
@@ -347,7 +347,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             // Short
@@ -356,7 +356,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             // Single
@@ -373,7 +373,7 @@ namespace ServiceQuery.Xunit.Integration
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             Assert.Throws<NotSupportedException>(() =>
             {
-                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             });
 
             //            if (ValidateTimeSpan)
@@ -384,7 +384,7 @@ namespace ServiceQuery.Xunit.Integration
             //                predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //                Assert.Throws<NotSupportedException>(() =>
             //                {
-            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //                });
             //            }
             //#if NET7_0
@@ -396,7 +396,7 @@ namespace ServiceQuery.Xunit.Integration
             //                predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //                Assert.Throws<NotSupportedException>(() =>
             //                {
-            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //                });
             //            }
             //#endif
@@ -408,7 +408,7 @@ namespace ServiceQuery.Xunit.Integration
             //                predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //                Assert.Throws<NotSupportedException>(() =>
             //                {
-            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //                });
             //            }
 
@@ -418,7 +418,7 @@ namespace ServiceQuery.Xunit.Integration
             //            predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //            Assert.Throws<NotSupportedException>(() =>
             //            {
-            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //            });
 
             //            // UInt16
@@ -427,7 +427,7 @@ namespace ServiceQuery.Xunit.Integration
             //            predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //            Assert.Throws<NotSupportedException>(() =>
             //            {
-            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //            });
         }
 
@@ -463,7 +463,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             //// Char
@@ -472,7 +472,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             if (ValidateDateTimeOffset)
@@ -550,7 +550,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             // Short
@@ -559,7 +559,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             // Single
@@ -576,7 +576,7 @@ namespace ServiceQuery.Xunit.Integration
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             Assert.Throws<NotSupportedException>(() =>
             {
-                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             });
 
             //            if (ValidateTimeSpan)
@@ -587,7 +587,7 @@ namespace ServiceQuery.Xunit.Integration
             //                predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //                Assert.Throws<NotSupportedException>(() =>
             //                {
-            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //                });
             //            }
             //#if NET7_0
@@ -599,7 +599,7 @@ namespace ServiceQuery.Xunit.Integration
             //                predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //                Assert.Throws<NotSupportedException>(() =>
             //                {
-            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //                });
             //            }
             //#endif
@@ -611,7 +611,7 @@ namespace ServiceQuery.Xunit.Integration
             //                predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //                Assert.Throws<NotSupportedException>(() =>
             //                {
-            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //                });
             //            }
 
@@ -621,7 +621,7 @@ namespace ServiceQuery.Xunit.Integration
             //            predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //            Assert.Throws<NotSupportedException>(() =>
             //            {
-            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //            });
 
             //            // UInt16
@@ -630,7 +630,7 @@ namespace ServiceQuery.Xunit.Integration
             //            predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             //            Assert.Throws<NotSupportedException>(() =>
             //            {
-            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //            });
         }
 
@@ -666,7 +666,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             //// Char
@@ -675,7 +675,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             if (ValidateDateTimeOffset)
@@ -753,7 +753,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             // Short
@@ -762,7 +762,7 @@ namespace ServiceQuery.Xunit.Integration
             //predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //Assert.Throws<NotSupportedException>(() =>
             //{
-            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //});
 
             // Single
@@ -779,7 +779,7 @@ namespace ServiceQuery.Xunit.Integration
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             Assert.Throws<NotSupportedException>(() =>
             {
-                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             });
 
             //            if (ValidateTimeSpan)
@@ -790,7 +790,7 @@ namespace ServiceQuery.Xunit.Integration
             //                predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //                Assert.Throws<NotSupportedException>(() =>
             //                {
-            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //                });
             //            }
             //#if NET7_0
@@ -802,7 +802,7 @@ namespace ServiceQuery.Xunit.Integration
             //                predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //                Assert.Throws<NotSupportedException>(() =>
             //                {
-            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //                });
             //            }
             //#endif
@@ -814,7 +814,7 @@ namespace ServiceQuery.Xunit.Integration
             //                predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //                Assert.Throws<NotSupportedException>(() =>
             //                {
-            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                    var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //                });
             //            }
 
@@ -824,7 +824,7 @@ namespace ServiceQuery.Xunit.Integration
             //            predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //            Assert.Throws<NotSupportedException>(() =>
             //            {
-            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //            });
 
             //            // UInt16
@@ -833,7 +833,7 @@ namespace ServiceQuery.Xunit.Integration
             //            predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             //            Assert.Throws<NotSupportedException>(() =>
             //            {
-            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //                var pagableResult = _tableClient.Query<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //            });
         }
     }

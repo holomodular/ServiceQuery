@@ -43,7 +43,7 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.BoolVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // ByteArray
@@ -51,21 +51,21 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.ByteArrayVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Byte
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.ByteVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Char
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.CharVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             if (ValidateDateTimeOffset)
@@ -74,7 +74,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.DateTimeOffsetVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -83,7 +83,7 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.DateOnlyVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 #endif
 
@@ -91,66 +91,66 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.DateTimeVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Decimal
             if (ValidateDecimal)
             {
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.DecimalVal)).Build();
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == 0);
             }
 
             // Double
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.DoubleVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Float
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.FloatVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Guid
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.GuidVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Int
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.IntVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Long
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.LongVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // SByte
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.SByteVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Short
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.ShortVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Single
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.SingleVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // String
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.StringVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
 #if NET6_0_OR_GREATER
@@ -160,7 +160,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.TimeOnlyVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 #endif
@@ -171,7 +171,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.TimeSpanVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -180,7 +180,7 @@ namespace ServiceQuery.Xunit
             {
                 // UInt128
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.UInt128Val)).Build();
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == 0);
             }
 #endif
@@ -189,18 +189,18 @@ namespace ServiceQuery.Xunit
             {
                 // UInt64
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.UInt64Val)).Build();
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == 0);
             }
 
             // UInt32
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.UInt32Val)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // UInt16
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.UInt16Val)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
         }
 
@@ -217,11 +217,11 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.BoolVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // ByteArray
@@ -229,21 +229,21 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.ByteArrayVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Byte
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.ByteVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Char
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.CharVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             if (ValidateDateTimeOffset)
@@ -252,7 +252,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.DateTimeOffsetVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -261,7 +261,7 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.DateOnlyVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 #endif
 
@@ -269,66 +269,66 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.DateTimeVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Decimal
             if (ValidateDecimal)
             {
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.DecimalVal)).Build();
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == 0);
             }
 
             // Double
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.DoubleVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Float
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.FloatVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Guid
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.GuidVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Int
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.IntVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Long
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.LongVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // SByte
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.SByteVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Short
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.ShortVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Single
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.SingleVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // String
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.StringVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
 #if NET6_0_OR_GREATER
@@ -338,7 +338,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.TimeOnlyVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 #endif
@@ -349,7 +349,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.TimeSpanVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -358,7 +358,7 @@ namespace ServiceQuery.Xunit
             {
                 // UInt128
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.UInt128Val)).Build();
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == 0);
             }
 #endif
@@ -366,18 +366,18 @@ namespace ServiceQuery.Xunit
             {
                 // UInt64
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.UInt64Val)).Build();
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == 0);
             }
 
             // UInt32
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.UInt32Val)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // UInt16
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.UInt16Val)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
         }
 
@@ -394,11 +394,11 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullBoolVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // ByteArray
@@ -406,21 +406,21 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullByteArrayVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Byte
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullByteVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Char
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullCharVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             if (ValidateDateTimeOffset)
@@ -429,7 +429,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullDateTimeOffsetVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -438,7 +438,7 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullDateOnlyVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 #endif
 
@@ -446,66 +446,66 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullDateTimeVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Decimal
             if (ValidateDecimal)
             {
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullDecimalVal)).Build();
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
             }
 
             // Double
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullDoubleVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // Float
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullFloatVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // Guid
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullGuidVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Int
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullIntVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // Long
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullLongVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // SByte
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullSByteVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // Short
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullShortVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // Single
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullSingleVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // String
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullStringVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
 #if NET6_0_OR_GREATER
@@ -515,7 +515,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullTimeOnlyVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 #endif
@@ -526,7 +526,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullTimeSpanVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -535,7 +535,7 @@ namespace ServiceQuery.Xunit
             {
                 // UInt128
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullUInt128Val)).Build();
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
             }
 #endif
@@ -543,18 +543,18 @@ namespace ServiceQuery.Xunit
             {
                 // UInt64
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullUInt64Val)).Build();
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
             }
 
             // UInt32
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullUInt32Val)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // UInt16
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullUInt16Val)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
         }
 
@@ -571,11 +571,11 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullBoolVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // ByteArray
@@ -583,21 +583,21 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullByteArrayVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Byte
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullByteVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Char
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullCharVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             if (ValidateDateTimeOffset)
@@ -606,7 +606,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullDateTimeOffsetVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -615,7 +615,7 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullDateOnlyVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 #endif
 
@@ -623,66 +623,66 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullDateTimeVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Decimal
             if (ValidateDecimal)
             {
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullDecimalVal)).Build();
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
             }
 
             // Double
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullDoubleVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // Float
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullFloatVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // Guid
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullGuidVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Int
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullIntVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // Long
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullLongVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // SByte
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullSByteVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // Short
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullShortVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // Single
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullSingleVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // String
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullStringVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
 #if NET6_0_OR_GREATER
@@ -692,7 +692,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullTimeOnlyVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 #endif
@@ -703,7 +703,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullTimeSpanVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -712,7 +712,7 @@ namespace ServiceQuery.Xunit
             {
                 // UInt128
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullUInt128Val)).Build();
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
             }
 #endif
@@ -721,18 +721,18 @@ namespace ServiceQuery.Xunit
             {
                 // UInt64
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullUInt64Val)).Build();
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == null);
             }
 
             // UInt32
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullUInt32Val)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
 
             // UInt16
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullUInt16Val)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
         }
 
@@ -749,11 +749,11 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullBoolVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // ByteArray
@@ -761,21 +761,21 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullByteArrayVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Byte
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullByteVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Char
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullCharVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             if (ValidateDateTimeOffset)
@@ -784,7 +784,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullDateTimeOffsetVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -793,7 +793,7 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullDateOnlyVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 #endif
 
@@ -801,66 +801,66 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullDateTimeVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Decimal
             if (ValidateDecimal)
             {
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullDecimalVal)).Build();
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == 0);
             }
 
             // Double
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullDoubleVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Float
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullFloatVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Guid
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullGuidVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Int
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullIntVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Long
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullLongVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // SByte
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullSByteVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Short
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullShortVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Single
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullSingleVal)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // String
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullStringVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
 #if NET6_0_OR_GREATER
@@ -870,7 +870,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullTimeOnlyVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 #endif
@@ -881,7 +881,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullTimeSpanVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -890,7 +890,7 @@ namespace ServiceQuery.Xunit
             {
                 // UInt128
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullUInt128Val)).Build();
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == 0);
             }
 #endif
@@ -898,18 +898,18 @@ namespace ServiceQuery.Xunit
             {
                 // UInt64
                 serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullUInt64Val)).Build();
-                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == 0);
             }
 
             // UInt32
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullUInt32Val)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // UInt16
             serviceQuery = ServiceQueryBuilder.New().Minimum(nameof(TestClass.NullUInt16Val)).Build();
-            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
         }
 
@@ -926,11 +926,11 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullBoolVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // ByteArray
@@ -938,21 +938,21 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullByteArrayVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Byte
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullByteVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Char
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullCharVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             if (ValidateDateTimeOffset)
@@ -961,7 +961,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullDateTimeOffsetVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -970,7 +970,7 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullDateOnlyVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 #endif
 
@@ -978,66 +978,66 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullDateTimeVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Decimal
             if (ValidateDecimal)
             {
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullDecimalVal)).Build();
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == 0);
             }
 
             // Double
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullDoubleVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Float
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullFloatVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Guid
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullGuidVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             // Int
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullIntVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Long
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullLongVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // SByte
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullSByteVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Short
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullShortVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // Single
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullSingleVal)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // String
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullStringVal)).Build();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
 #if NET6_0_OR_GREATER
@@ -1047,7 +1047,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullTimeOnlyVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 #endif
@@ -1058,7 +1058,7 @@ namespace ServiceQuery.Xunit
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullTimeSpanVal)).Build();
                 await Assert.ThrowsAsync<ServiceQueryException>(async () =>
                 {
-                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                    result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 });
             }
 
@@ -1067,7 +1067,7 @@ namespace ServiceQuery.Xunit
             {
                 // UInt128
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullUInt128Val)).Build();
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == 0);
             }
 #endif
@@ -1076,18 +1076,18 @@ namespace ServiceQuery.Xunit
             {
                 // UInt64
                 serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullUInt64Val)).Build();
-                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+                result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
                 Assert.True(result == 0);
             }
 
             // UInt32
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullUInt32Val)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
 
             // UInt16
             serviceQuery = ServiceQueryRequestBuilder.New().Minimum(nameof(TestClass.NullUInt16Val)).Build();
-            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable);
+            result = await serviceQuery.GetServiceQuery().MongoDbExecuteAggregateAsync<T>(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == 0);
         }
     }

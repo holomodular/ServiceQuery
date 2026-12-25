@@ -57,7 +57,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
 
@@ -67,7 +67,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 3);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 3);
 
@@ -78,7 +78,7 @@ namespace ServiceQuery.Xunit.Integration
                 serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.DateTimeOffsetVal), tempDateTimeOffset.ToString("o")).Build();
                 predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
                 selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
                 testList = new List<AzureDataTablesTestClass>();
                 await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                     testList.AddRange(page.Values);
@@ -91,7 +91,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.DateTimeVal), tempDateTime.ToString("o")).Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -102,7 +102,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.DecimalVal), "1").Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await Assert.ThrowsAsync<Azure.RequestFailedException>(async () =>
             {
@@ -116,13 +116,13 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.DoubleVal), "1").Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
             Assert.NotNull(testList);
             Assert.True(testList.Count == 2);
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -133,7 +133,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.FloatVal), "1").Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await Assert.ThrowsAsync<Azure.RequestFailedException>(async () =>
             {
@@ -148,7 +148,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.GuidVal), "11111111-1111-1111-1111-111111111111").Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -159,7 +159,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.IntVal), "1").Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -170,7 +170,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.LongVal), "1").Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -183,7 +183,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
 
@@ -193,7 +193,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
 
@@ -201,7 +201,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.SingleVal), "1").Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await Assert.ThrowsAsync<Azure.RequestFailedException>(async () =>
             {
@@ -226,7 +226,7 @@ namespace ServiceQuery.Xunit.Integration
             //    result = testQueryable.ToList();
             //    Assert.NotNull(result);
             //    Assert.True(result.Count == 2);
-            //    result = await testQueryable.ToListAsync();
+            //    result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //    Assert.NotNull(result);
             //    Assert.True(result.Count == 2);
             //}
@@ -240,7 +240,7 @@ namespace ServiceQuery.Xunit.Integration
             //                result = testQueryable.ToList();
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
-            //                result = await testQueryable.ToListAsync();
+            //                result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
             //            }
@@ -253,7 +253,7 @@ namespace ServiceQuery.Xunit.Integration
             //                result = testQueryable.ToList();
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
-            //                result = await testQueryable.ToListAsync();
+            //                result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
             //            }
@@ -264,7 +264,7 @@ namespace ServiceQuery.Xunit.Integration
             //            result = testQueryable.ToList();
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
-            //            result = await testQueryable.ToListAsync();
+            //            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
 
@@ -274,7 +274,7 @@ namespace ServiceQuery.Xunit.Integration
             //            result = testQueryable.ToList();
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
-            //            result = await testQueryable.ToListAsync();
+            //            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
         }
@@ -311,7 +311,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
 
@@ -321,7 +321,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 3);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 3);
 
@@ -332,7 +332,7 @@ namespace ServiceQuery.Xunit.Integration
                 serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.DateTimeOffsetVal), tempDateTimeOffset.ToString("o")).Build();
                 predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
                 selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
                 testList = new List<AzureDataTablesTestClass>();
                 await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                     testList.AddRange(page.Values);
@@ -345,7 +345,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.DateTimeVal), tempDateTime.ToString("o")).Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -356,7 +356,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.DecimalVal), "1").Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await Assert.ThrowsAsync<Azure.RequestFailedException>(async () =>
             {
@@ -370,13 +370,13 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.DoubleVal), "1").Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
             Assert.NotNull(testList);
             Assert.True(testList.Count == 2);
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -387,7 +387,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.FloatVal), "1").Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await Assert.ThrowsAsync<Azure.RequestFailedException>(async () =>
             {
@@ -402,7 +402,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.GuidVal), "11111111-1111-1111-1111-111111111111").Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -413,7 +413,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.IntVal), "1").Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -424,7 +424,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.LongVal), "1").Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -437,7 +437,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
 
@@ -447,7 +447,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
 
@@ -455,7 +455,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.SingleVal), "1").Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await Assert.ThrowsAsync<Azure.RequestFailedException>(async () =>
             {
@@ -480,7 +480,7 @@ namespace ServiceQuery.Xunit.Integration
             //    result = testQueryable.ToList();
             //    Assert.NotNull(result);
             //    Assert.True(result.Count == 2);
-            //    result = await testQueryable.ToListAsync();
+            //    result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //    Assert.NotNull(result);
             //    Assert.True(result.Count == 2);
             //}
@@ -494,7 +494,7 @@ namespace ServiceQuery.Xunit.Integration
             //                result = testQueryable.ToList();
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
-            //                result = await testQueryable.ToListAsync();
+            //                result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
             //            }
@@ -507,7 +507,7 @@ namespace ServiceQuery.Xunit.Integration
             //                result = testQueryable.ToList();
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
-            //                result = await testQueryable.ToListAsync();
+            //                result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
             //            }
@@ -518,7 +518,7 @@ namespace ServiceQuery.Xunit.Integration
             //            result = testQueryable.ToList();
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
-            //            result = await testQueryable.ToListAsync();
+            //            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
 
@@ -528,7 +528,7 @@ namespace ServiceQuery.Xunit.Integration
             //            result = testQueryable.ToList();
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
-            //            result = await testQueryable.ToListAsync();
+            //            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
         }
@@ -565,7 +565,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
 
@@ -575,7 +575,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 3);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 3);
 
@@ -586,7 +586,7 @@ namespace ServiceQuery.Xunit.Integration
                 serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullDateTimeOffsetVal), tempDateTimeOffset.ToString("o")).Build();
                 predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
                 selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
                 testList = new List<AzureDataTablesTestClass>();
                 await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                     testList.AddRange(page.Values);
@@ -599,7 +599,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullDateTimeVal), tempDateTime.ToString("o")).Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -610,7 +610,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullDecimalVal), "1").Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await Assert.ThrowsAsync<Azure.RequestFailedException>(async () =>
             {
@@ -624,13 +624,13 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullDoubleVal), "1").Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
             Assert.NotNull(testList);
             Assert.True(testList.Count == 0);
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -641,7 +641,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullFloatVal), "1").Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await Assert.ThrowsAsync<Azure.RequestFailedException>(async () =>
             {
@@ -656,7 +656,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullGuidVal), "11111111-1111-1111-1111-111111111111").Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -667,7 +667,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullIntVal), "1").Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -678,7 +678,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullLongVal), "1").Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -691,7 +691,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
 
@@ -701,7 +701,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
 
@@ -709,7 +709,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullSingleVal), "1").Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await Assert.ThrowsAsync<Azure.RequestFailedException>(async () =>
             {
@@ -734,7 +734,7 @@ namespace ServiceQuery.Xunit.Integration
             //    result = testQueryable.ToList();
             //    Assert.NotNull(result);
             //    Assert.True(result.Count == 2);
-            //    result = await testQueryable.ToListAsync();
+            //    result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //    Assert.NotNull(result);
             //    Assert.True(result.Count == 2);
             //}
@@ -748,7 +748,7 @@ namespace ServiceQuery.Xunit.Integration
             //                result = testQueryable.ToList();
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
-            //                result = await testQueryable.ToListAsync();
+            //                result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
             //            }
@@ -761,7 +761,7 @@ namespace ServiceQuery.Xunit.Integration
             //                result = testQueryable.ToList();
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
-            //                result = await testQueryable.ToListAsync();
+            //                result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
             //            }
@@ -772,7 +772,7 @@ namespace ServiceQuery.Xunit.Integration
             //            result = testQueryable.ToList();
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
-            //            result = await testQueryable.ToListAsync();
+            //            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
 
@@ -782,7 +782,7 @@ namespace ServiceQuery.Xunit.Integration
             //            result = testQueryable.ToList();
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
-            //            result = await testQueryable.ToListAsync();
+            //            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
         }
@@ -819,7 +819,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
 
@@ -829,7 +829,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 3);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 3);
 
@@ -840,7 +840,7 @@ namespace ServiceQuery.Xunit.Integration
                 serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullDateTimeOffsetVal), tempDateTimeOffset.ToString("o")).Build();
                 predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
                 selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
                 testList = new List<AzureDataTablesTestClass>();
                 await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                     testList.AddRange(page.Values);
@@ -853,7 +853,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullDateTimeVal), tempDateTime.ToString("o")).Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -864,7 +864,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullDecimalVal), "1").Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await Assert.ThrowsAsync<Azure.RequestFailedException>(async () =>
             {
@@ -878,13 +878,13 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullDoubleVal), "1").Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
             Assert.NotNull(testList);
             Assert.True(testList.Count == 0);
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -895,7 +895,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullFloatVal), "1").Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await Assert.ThrowsAsync<Azure.RequestFailedException>(async () =>
             {
@@ -910,7 +910,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullGuidVal), "11111111-1111-1111-1111-111111111111").Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -921,7 +921,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullIntVal), "1").Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -932,7 +932,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullLongVal), "1").Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -945,7 +945,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
 
@@ -955,7 +955,7 @@ namespace ServiceQuery.Xunit.Integration
             //result = testQueryable.ToList();
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 2);
 
@@ -963,7 +963,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().IsLessThanOrEqual(nameof(AzureDataTablesTestClass.NullSingleVal), "1").Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             await Assert.ThrowsAsync<Azure.RequestFailedException>(async () =>
             {
@@ -988,7 +988,7 @@ namespace ServiceQuery.Xunit.Integration
             //    result = testQueryable.ToList();
             //    Assert.NotNull(result);
             //    Assert.True(result.Count == 2);
-            //    result = await testQueryable.ToListAsync();
+            //    result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //    Assert.NotNull(result);
             //    Assert.True(result.Count == 2);
             //}
@@ -1002,7 +1002,7 @@ namespace ServiceQuery.Xunit.Integration
             //                result = testQueryable.ToList();
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
-            //                result = await testQueryable.ToListAsync();
+            //                result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
             //            }
@@ -1015,7 +1015,7 @@ namespace ServiceQuery.Xunit.Integration
             //                result = testQueryable.ToList();
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
-            //                result = await testQueryable.ToListAsync();
+            //                result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //                Assert.NotNull(result);
             //                Assert.True(result.Count == 2);
             //            }
@@ -1026,7 +1026,7 @@ namespace ServiceQuery.Xunit.Integration
             //            result = testQueryable.ToList();
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
-            //            result = await testQueryable.ToListAsync();
+            //            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
 
@@ -1036,7 +1036,7 @@ namespace ServiceQuery.Xunit.Integration
             //            result = testQueryable.ToList();
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
-            //            result = await testQueryable.ToListAsync();
+            //            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //            Assert.NotNull(result);
             //            Assert.True(result.Count == 2);
         }

@@ -394,19 +394,19 @@ namespace ServiceQuery.Xunit
 
             IQueryable<TestClass> nullquery = null;
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
-            result = await serviceQuery.ExecuteAsync(nullquery);
+            result = await serviceQuery.ExecuteAsync(nullquery, cancellationToken: TestContext.Current.CancellationToken);
             Assert.Null(result);
-            result = await serviceQuery.ExecuteAsync(nullquery);
+            result = await serviceQuery.ExecuteAsync(nullquery, cancellationToken: TestContext.Current.CancellationToken);
             Assert.Null(result);
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
-            result = await serviceQuery.ExecuteAsync(sourceQueryable);
+            result = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.Null(result.Aggregate);
             Assert.True(result.Count == 0);
             Assert.NotNull(result.List);
             Assert.True(result.List.Count == 4);
-            result = await serviceQuery.ExecuteAsync(sourceQueryable);
+            result = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.Null(result.Aggregate);
             Assert.True(result.Count == 0);
@@ -414,13 +414,13 @@ namespace ServiceQuery.Xunit
             Assert.True(result.List.Count == 4);
 
             serviceQuery = ServiceQueryRequestBuilder.New().Paging(1, 1000, true).Build();
-            result = await serviceQuery.ExecuteAsync(sourceQueryable);
+            result = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.Null(result.Aggregate);
             Assert.True(result.Count == 4);
             Assert.NotNull(result.List);
             Assert.True(result.List.Count == 4);
-            result = await serviceQuery.ExecuteAsync(sourceQueryable);
+            result = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.Null(result.Aggregate);
             Assert.True(result.Count == 4);
@@ -430,13 +430,13 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryRequestBuilder.New()
                 .IncludeCount()
                 .Build();
-            result = await serviceQuery.ExecuteAsync(sourceQueryable);
+            result = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.Null(result.Aggregate);
             Assert.True(result.Count == 4);
             Assert.NotNull(result.List);
             Assert.True(result.List.Count == 4);
-            result = await serviceQuery.ExecuteAsync(sourceQueryable);
+            result = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.Null(result.Aggregate);
             Assert.True(result.Count == 4);
@@ -450,13 +450,13 @@ namespace ServiceQuery.Xunit
                 .SortAsc(nameof(TestClass.BoolVal))
                 .IncludeCount()
                 .Build();
-            result = await serviceQuery.ExecuteAsync(sourceQueryable);
+            result = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.Null(result.Aggregate);
             Assert.True(result.Count == 4);
             Assert.NotNull(result.List);
             Assert.True(result.List.Count == 4);
-            result = await serviceQuery.ExecuteAsync(sourceQueryable);
+            result = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.Null(result.Aggregate);
             Assert.True(result.Count == 4);
@@ -465,14 +465,14 @@ namespace ServiceQuery.Xunit
 
             // Sort
             serviceQuery = ServiceQueryRequestBuilder.New().Sort(nameof(TestClass.IntVal), true).Build();
-            result = await serviceQuery.ExecuteAsync(sourceQueryable);
+            result = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.Null(result.Aggregate);
             Assert.True(result.Count == 0);
             Assert.NotNull(result.List);
             Assert.True(result.List.Count == 4);
             ValidateSort(result.List, true);
-            result = await serviceQuery.ExecuteAsync(sourceQueryable);
+            result = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.Null(result.Aggregate);
             Assert.True(result.Count == 0);
@@ -481,14 +481,14 @@ namespace ServiceQuery.Xunit
 
             // Aggregate
             serviceQuery = ServiceQueryRequestBuilder.New().Maximum(nameof(TestClass.IntVal)).Build();
-            result = await serviceQuery.ExecuteAsync(sourceQueryable);
+            result = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.NotNull(result.Aggregate);
             Assert.True(result.Aggregate.Value == 3);
             Assert.True(result.Count == null);
             Assert.NotNull(result.List);
             Assert.True(result.List.Count == 0);
-            result = await serviceQuery.ExecuteAsync(sourceQueryable);
+            result = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.NotNull(result.Aggregate);
             Assert.True(result.Aggregate.Value == 3);
@@ -498,14 +498,14 @@ namespace ServiceQuery.Xunit
 
             // Aggregate includecount
             serviceQuery = ServiceQueryRequestBuilder.New().Count().IncludeCount().Build();
-            result = await serviceQuery.ExecuteAsync(sourceQueryable);
+            result = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.NotNull(result.Aggregate);
             Assert.True(result.Aggregate.Value == 4);
             Assert.True(result.Count == 4);
             Assert.NotNull(result.List);
             Assert.True(result.List.Count == 0);
-            result = await serviceQuery.ExecuteAsync(sourceQueryable);
+            result = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.NotNull(result.Aggregate);
             Assert.True(result.Aggregate.Value == 4);

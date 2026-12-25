@@ -13,7 +13,7 @@ namespace ServiceQuery
     /// InMemory IQueryable supporting async
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    public class AsyncInMemoryQueryable<T> : IQueryable<T>, IOrderedQueryable<T>, IAsyncEnumerable<T>
+    public class AsyncInMemoryQueryable<T> : IQueryable<T>, IOrderedQueryable<T>, IAsyncEnumerable<T>, IAsyncInMemoryQueryable
     {
         private readonly IQueryable<T> _source;
 

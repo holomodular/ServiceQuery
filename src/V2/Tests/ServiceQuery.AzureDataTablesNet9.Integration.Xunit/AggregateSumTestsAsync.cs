@@ -39,17 +39,17 @@ namespace ServiceQuery.Xunit.Integration
 
             // Double
             serviceQuery = ServiceQueryBuilder.New().Sum(nameof(TestClass.DoubleVal)).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 6);
 
             // Int
             serviceQuery = ServiceQueryBuilder.New().Sum(nameof(TestClass.IntVal)).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 6);
 
             // Long
             serviceQuery = ServiceQueryBuilder.New().Sum(nameof(TestClass.LongVal)).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 6);
         }
 
@@ -64,17 +64,17 @@ namespace ServiceQuery.Xunit.Integration
 
             // Double
             serviceQuery = ServiceQueryRequestBuilder.New().Sum(nameof(TestClass.DoubleVal)).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 6);
 
             // Int
             serviceQuery = ServiceQueryRequestBuilder.New().Sum(nameof(TestClass.IntVal)).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 6);
 
             // Long
             serviceQuery = ServiceQueryRequestBuilder.New().Sum(nameof(TestClass.LongVal)).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 6);
         }
 
@@ -89,17 +89,17 @@ namespace ServiceQuery.Xunit.Integration
 
             // Double
             serviceQuery = ServiceQueryBuilder.New().Sum(nameof(TestClass.NullDoubleVal)).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 0);
 
             // Int
             serviceQuery = ServiceQueryBuilder.New().Sum(nameof(TestClass.NullIntVal)).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 0);
 
             // Long
             serviceQuery = ServiceQueryBuilder.New().Sum(nameof(TestClass.NullLongVal)).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 0);
         }
 
@@ -114,17 +114,17 @@ namespace ServiceQuery.Xunit.Integration
 
             // Double
             serviceQuery = ServiceQueryRequestBuilder.New().Sum(nameof(TestClass.NullDoubleVal)).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 0);
 
             // Int
             serviceQuery = ServiceQueryRequestBuilder.New().Sum(nameof(TestClass.NullIntVal)).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 0);
 
             // Long
             serviceQuery = ServiceQueryRequestBuilder.New().Sum(nameof(TestClass.NullLongVal)).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 0);
         }
     }

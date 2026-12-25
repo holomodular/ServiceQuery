@@ -152,9 +152,9 @@ namespace ServiceQuery.Xunit.Integration
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
             Assert.Throws<NotSupportedException>(() =>
             {
-                var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             });
-            //var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //testList = new List<AzureDataTablesTestClass>();
             //await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
             //    testList.AddRange(page.Values);
@@ -333,9 +333,9 @@ namespace ServiceQuery.Xunit.Integration
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
             Assert.Throws<NotSupportedException>(() =>
             {
-                var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             });
-            //var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //testList = new List<AzureDataTablesTestClass>();
             //await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
             //    testList.AddRange(page.Values);
@@ -514,9 +514,9 @@ namespace ServiceQuery.Xunit.Integration
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
             Assert.Throws<NotSupportedException>(() =>
             {
-                var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             });
-            //var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //testList = new List<AzureDataTablesTestClass>();
             //await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
             //    testList.AddRange(page.Values);
@@ -695,9 +695,9 @@ namespace ServiceQuery.Xunit.Integration
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
             Assert.Throws<NotSupportedException>(() =>
             {
-                var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+                var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             });
-            //var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties);
+            //var asyncpagableResult = _tableClient.QueryAsync<AzureDataTablesTestClass>(predicate, 1000, selectProperties, TestContext.Current.CancellationToken);
             //testList = new List<AzureDataTablesTestClass>();
             //await foreach (Page<AzureDataTablesTestClass> page in asyncpagableResult.AsPages())
             //    testList.AddRange(page.Values);

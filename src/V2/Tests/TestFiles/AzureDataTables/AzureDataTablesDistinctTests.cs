@@ -39,7 +39,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryBuilder.New().Select(nameof(TestClass.SharedParentKey)).Distinct().Build();
             predicate = serviceQuery.BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetSelectProperties<AzureDataTablesTestClass>();
-            pagableResult = _tableClient.Query<AzureDataTablesTestClass>(maxPerPage: 1000, select: selectProperties);
+            pagableResult = _tableClient.Query<AzureDataTablesTestClass>(maxPerPage: 1000, select: selectProperties, cancellationToken: TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             foreach (Page<AzureDataTablesTestClass> page in pagableResult.AsPages())
                 testList.AddRange(page.Values);
@@ -61,7 +61,7 @@ namespace ServiceQuery.Xunit.Integration
             serviceQuery = ServiceQueryRequestBuilder.New().Select(nameof(TestClass.SharedParentKey)).Distinct().Build();
             predicate = serviceQuery.GetServiceQuery().BuildWhereExpression<AzureDataTablesTestClass>();
             selectProperties = serviceQuery.GetServiceQuery().GetSelectProperties<AzureDataTablesTestClass>();
-            pagableResult = _tableClient.Query<AzureDataTablesTestClass>(maxPerPage: 1000, select: selectProperties);
+            pagableResult = _tableClient.Query<AzureDataTablesTestClass>(maxPerPage: 1000, select: selectProperties, cancellationToken: TestContext.Current.CancellationToken);
             testList = new List<AzureDataTablesTestClass>();
             foreach (Page<AzureDataTablesTestClass> page in pagableResult.AsPages())
                 testList.AddRange(page.Values);

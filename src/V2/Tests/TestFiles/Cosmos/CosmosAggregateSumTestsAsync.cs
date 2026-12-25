@@ -14,6 +14,9 @@
             //#if NET9_0
             //            CosmosSequenceNoElementsError = true;
             //#endif
+#if NET11_0
+            CosmosSequenceNoElementsError = false;
+#endif
         }
 
         public override IQueryable<TestClass> GetTestList()

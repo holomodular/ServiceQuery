@@ -46,10 +46,10 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryBuilder.New()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
@@ -60,10 +60,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
@@ -92,10 +92,10 @@ namespace ServiceQuery.Xunit
             });
 
             testQueryable = serviceQuery.Apply(sourceQueryable, optionAllowMissingExpressions);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions);
+            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions, TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -107,10 +107,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -122,10 +122,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.StringVal), "a")
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -137,10 +137,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.BoolVal), "true")
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -154,10 +154,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -171,10 +171,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -190,10 +190,10 @@ namespace ServiceQuery.Xunit
             });
 
             testQueryable = serviceQuery.Apply(sourceQueryable, optionAllowMissingExpressions);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions);
+            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions, TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -209,10 +209,10 @@ namespace ServiceQuery.Xunit
             });
 
             testQueryable = serviceQuery.Apply(sourceQueryable, optionAllowMissingExpressions);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions);
+            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions, TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -230,10 +230,10 @@ namespace ServiceQuery.Xunit
             });
 
             testQueryable = serviceQuery.Apply(sourceQueryable, optionAllowMissingExpressions);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions);
+            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions, TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -251,10 +251,10 @@ namespace ServiceQuery.Xunit
             });
 
             testQueryable = serviceQuery.Apply(sourceQueryable, optionAllowMissingExpressions);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions);
+            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions, TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -276,10 +276,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.StringVal), "a")
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -291,10 +291,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.BoolVal), "true")
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -308,10 +308,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -325,10 +325,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -352,10 +352,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.LongVal), "1")
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -371,10 +371,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -388,10 +388,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.StringVal), " ")
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -407,10 +407,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -426,10 +426,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -455,10 +455,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.LongVal), "2")
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -474,10 +474,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.LongVal), "2")
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -493,10 +493,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -512,10 +512,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 3);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 3);
@@ -533,10 +533,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -556,10 +556,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -578,10 +578,10 @@ namespace ServiceQuery.Xunit
             serviceQuery = ServiceQueryRequestBuilder.New()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
@@ -592,10 +592,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
@@ -617,10 +617,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -632,10 +632,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -647,10 +647,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.StringVal), "a")
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -662,10 +662,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.BoolVal), "true")
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -679,10 +679,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -696,10 +696,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -715,10 +715,10 @@ namespace ServiceQuery.Xunit
             });
 
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable, optionAllowMissingExpressions);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions);
+            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions, TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -734,10 +734,10 @@ namespace ServiceQuery.Xunit
             });
 
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable, optionAllowMissingExpressions);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions);
+            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions, TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -755,10 +755,10 @@ namespace ServiceQuery.Xunit
             });
 
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable, optionAllowMissingExpressions);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions);
+            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions, TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -776,10 +776,10 @@ namespace ServiceQuery.Xunit
             });
 
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable, optionAllowMissingExpressions);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions);
+            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions, TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -801,10 +801,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.StringVal), "a")
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -816,10 +816,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.BoolVal), "true")
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -833,10 +833,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -850,10 +850,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -877,10 +877,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.LongVal), "1")
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -896,10 +896,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -913,10 +913,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.StringVal), " ")
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -932,10 +932,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -951,10 +951,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -980,10 +980,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.LongVal), "2")
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -999,10 +999,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.LongVal), "2")
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -1018,10 +1018,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -1037,10 +1037,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 3);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 3);
@@ -1058,10 +1058,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -1081,10 +1081,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.GetServiceQuery().Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -1106,10 +1106,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
@@ -1121,10 +1121,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.NullBoolVal), null)
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -1138,10 +1138,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -1157,10 +1157,10 @@ namespace ServiceQuery.Xunit
             });
 
             testQueryable = serviceQuery.Apply(sourceQueryable, optionAllowMissingExpressions);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
-            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions);
+            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions, TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
@@ -1178,10 +1178,10 @@ namespace ServiceQuery.Xunit
             });
 
             testQueryable = serviceQuery.Apply(sourceQueryable, optionAllowMissingExpressions);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
-            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions);
+            response = await serviceQuery.ExecuteAsync(testQueryable, optionAllowMissingExpressions, TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
@@ -1203,10 +1203,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.NullBoolVal), null)
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
@@ -1220,10 +1220,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
@@ -1237,10 +1237,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
@@ -1264,10 +1264,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.NullLongVal), null)
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
@@ -1283,10 +1283,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 1);
@@ -1300,10 +1300,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.StringVal), " ")
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -1319,10 +1319,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -1338,10 +1338,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 3);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 3);
@@ -1367,10 +1367,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.LongVal), "2")
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -1386,10 +1386,10 @@ namespace ServiceQuery.Xunit
                 .IsEqual(nameof(TestClass.LongVal), "2")
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -1405,10 +1405,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -1424,10 +1424,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 4);
@@ -1445,10 +1445,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
@@ -1468,10 +1468,10 @@ namespace ServiceQuery.Xunit
                 .EndExpression()
                 .Build();
             testQueryable = serviceQuery.Apply(sourceQueryable);
-            result = await testQueryable.ToListAsync();
+            result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             Assert.NotNull(result);
             Assert.True(result.Count == 2);
-            response = await serviceQuery.ExecuteAsync(testQueryable);
+            response = await serviceQuery.ExecuteAsync(testQueryable, cancellationToken: TestContext.Current.CancellationToken);
             result = response.List;
             Assert.NotNull(result);
             Assert.True(result.Count == 2);

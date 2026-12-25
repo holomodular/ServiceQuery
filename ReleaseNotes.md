@@ -1,3 +1,11 @@
+# 2.3.0
+- Added target framework NET11
+- Added interface IAsyncInMemoryQueryable
+- Updated AzureDataTables driver to 12.13.0 for NuGet security warnings
+- Updated EntityFrameworkCore for 6.0.36 for NuGet security warnings
+- Updated MongoDB driver to base 3.14.2 for NuGet security warnings
+- Updated test project NuGet references, Note: Cosmos NET11 AggregteSum - CosmosSequenceNoElementsError = false;
+
 # 2.2.4
 - Fixed unit tests for pagingasync and others (still more to do)
 - Added check to ExecuteAsync if queryable is AsyncInMemory, then call sync method instead

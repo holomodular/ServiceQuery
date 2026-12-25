@@ -39,7 +39,7 @@ namespace ServiceQuery.Xunit
             var sourceQueryable = await GetTestListAsync();
 
             var req = ServiceQueryRequestBuilder.New().IsEqual(nameof(TestClass.IntVal), "1").Build();
-            var resp = await req.ExecuteAsync(sourceQueryable);
+            var resp = await req.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(resp.List.Count == 1);
 
             req = ServiceQueryRequestBuilder.New().IsEqual("intval", "1").Build();
@@ -50,7 +50,7 @@ namespace ServiceQuery.Xunit
             };
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                resp = await req.ExecuteAsync(sourceQueryable, options);
+                resp = await req.ExecuteAsync(sourceQueryable, options, TestContext.Current.CancellationToken);
             });
         }
 

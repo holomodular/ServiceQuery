@@ -44,7 +44,7 @@ namespace ServiceQuery.Xunit
                 .Build().GetServiceQuery();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var err = await sq.ExecuteAsync(sourceQueryable);
+                var err = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             sq = ServiceQueryRequestBuilder.New()
@@ -54,7 +54,7 @@ namespace ServiceQuery.Xunit
                 .Build().GetServiceQuery();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var err = await sq.ExecuteAsync(sourceQueryable);
+                var err = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
         }
 
@@ -68,7 +68,7 @@ namespace ServiceQuery.Xunit
                 .Build().GetServiceQuery();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var err = await sq.ExecuteAsync(sourceQueryable);
+                var err = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
         }
 
@@ -80,7 +80,7 @@ namespace ServiceQuery.Xunit
                 .And().Build().GetServiceQuery();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var err = await sq.ExecuteAsync(sourceQueryable);
+                var err = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             sq = ServiceQueryRequestBuilder.New()
@@ -89,14 +89,14 @@ namespace ServiceQuery.Xunit
                 .And().Build().GetServiceQuery();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var err = await sq.ExecuteAsync(sourceQueryable);
+                var err = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             sq = ServiceQueryRequestBuilder.New()
                 .Or().Build().GetServiceQuery();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var err = await sq.ExecuteAsync(sourceQueryable);
+                var err = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             sq = ServiceQueryRequestBuilder.New()
@@ -105,7 +105,7 @@ namespace ServiceQuery.Xunit
                 .Or().Build().GetServiceQuery();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var err = await sq.ExecuteAsync(sourceQueryable);
+                var err = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
         }
 
@@ -118,7 +118,7 @@ namespace ServiceQuery.Xunit
                 .Build().GetServiceQuery();
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var err = await sq.ExecuteAsync(sourceQueryable);
+                var err = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             var options = new ServiceQueryOptions() { PropertyNameCaseSensitive = true };
@@ -129,7 +129,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var err = await sq.ExecuteAsync(sourceQueryable, options);
+                var err = await sq.ExecuteAsync(sourceQueryable, options, TestContext.Current.CancellationToken);
             });
 
             sq = ServiceQueryRequestBuilder.New()
@@ -138,7 +138,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var err = await sq.ExecuteAsync(sourceQueryable, options);
+                var err = await sq.ExecuteAsync(sourceQueryable, options, TestContext.Current.CancellationToken);
             });
         }
 
@@ -205,7 +205,7 @@ namespace ServiceQuery.Xunit
                 Properties = new List<string>() { nameof(TestClass.IntVal) },
                 Values = new List<string>() { "" }
             });
-            var templist = await serviceQuery.ExecuteAsync(sourceQueryable);
+            var templist = await serviceQuery.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
         }
 
         [Fact]
@@ -307,7 +307,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -318,7 +318,7 @@ namespace ServiceQuery.Xunit
                     CompareType = ServiceQueryCompareType.GreaterThan,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -330,7 +330,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -341,7 +341,7 @@ namespace ServiceQuery.Xunit
                     CompareType = ServiceQueryCompareType.GreaterThanEqual,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -353,7 +353,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -364,7 +364,7 @@ namespace ServiceQuery.Xunit
                     CompareType = ServiceQueryCompareType.LessThan,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -376,7 +376,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -387,7 +387,7 @@ namespace ServiceQuery.Xunit
                     CompareType = ServiceQueryCompareType.LessThanEqual,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -399,7 +399,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -410,7 +410,7 @@ namespace ServiceQuery.Xunit
                     CompareType = ServiceQueryCompareType.Equal,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -422,7 +422,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -433,7 +433,7 @@ namespace ServiceQuery.Xunit
                     CompareType = ServiceQueryCompareType.NotEqual,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -445,7 +445,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -456,7 +456,7 @@ namespace ServiceQuery.Xunit
                     IncludeType = ServiceQueryIncludeType.Include,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -468,7 +468,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -479,7 +479,7 @@ namespace ServiceQuery.Xunit
                     IncludeType = ServiceQueryIncludeType.NotInclude,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -491,7 +491,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -502,7 +502,7 @@ namespace ServiceQuery.Xunit
                     IncludeType = ServiceQueryIncludeType.Include,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -514,7 +514,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -525,7 +525,7 @@ namespace ServiceQuery.Xunit
                     IncludeType = ServiceQueryIncludeType.NotInclude,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -537,7 +537,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -548,7 +548,7 @@ namespace ServiceQuery.Xunit
                     AggregateType = ServiceQueryAggregateType.Minimum,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -560,7 +560,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -571,7 +571,7 @@ namespace ServiceQuery.Xunit
                     AggregateType = ServiceQueryAggregateType.Maximum,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -583,7 +583,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -594,7 +594,7 @@ namespace ServiceQuery.Xunit
                     CompareType = ServiceQueryCompareType.StartsWith,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -606,7 +606,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -617,7 +617,7 @@ namespace ServiceQuery.Xunit
                     CompareType = ServiceQueryCompareType.EndsWith,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -629,7 +629,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -640,7 +640,7 @@ namespace ServiceQuery.Xunit
                     CompareType = ServiceQueryCompareType.Contains,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -652,7 +652,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
@@ -663,7 +663,7 @@ namespace ServiceQuery.Xunit
                     AggregateType = ServiceQueryAggregateType.Sum,
                     Properties = new List<string>() { }
                 });
-                var respsq = await sq.ExecuteAsync(sourceQueryable);
+                var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -675,7 +675,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             //await Assert.ThrowsAsync<ServiceQueryException>(async() =>
             //{
@@ -686,7 +686,7 @@ namespace ServiceQuery.Xunit
             //        SortType = ServiceQuerySortType.Ascending,
             //        Properties = new List<string>() { }
             //    });
-            //    var respsq = await sq.ExecuteAsync(sourceQueryable);
+            //    var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             //});
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
@@ -698,7 +698,7 @@ namespace ServiceQuery.Xunit
 
             await Assert.ThrowsAsync<ServiceQueryException>(async () =>
             {
-                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable);
+                var sq = await serviceQuery.GetServiceQuery().ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             });
             //await Assert.ThrowsAsync<ServiceQueryException>(async() =>
             //{
@@ -709,7 +709,7 @@ namespace ServiceQuery.Xunit
             //        SortType = ServiceQuerySortType.Descending,
             //        Properties = new List<string>() { }
             //    });
-            //    var respsq = await sq.ExecuteAsync(sourceQueryable);
+            //    var respsq = await sq.ExecuteAsync(sourceQueryable, cancellationToken: TestContext.Current.CancellationToken);
             //});
         }
 
@@ -720,7 +720,7 @@ namespace ServiceQuery.Xunit
 
             serviceQuery = ServiceQueryRequestBuilder.New().Build();
 
-            var result = await serviceQuery.GetServiceQuery().ExecuteAsync<TestClass>(null);
+            var result = await serviceQuery.GetServiceQuery().ExecuteAsync<TestClass>(null, cancellationToken: TestContext.Current.CancellationToken);
             Assert.True(result == null);
         }
 
@@ -743,10 +743,10 @@ namespace ServiceQuery.Xunit
             //var tempbyteArray = new byte[1] { 1 };
             //serviceQuery = ServiceQueryBuilder.New().IsEqual(nameof(TestClass.ByteArrayVal), System.Text.Encoding.UTF8.GetString(tempbyteArray)).Build();
             //testQueryable = serviceQuery.GetQueryable(sourceQueryable);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 1);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 1);
 
@@ -937,10 +937,10 @@ namespace ServiceQuery.Xunit
             //var tempbyteArray = new byte[1] { 1 };
             //serviceQuery = ServiceQueryRequestBuilder.New().IsEqual(nameof(TestClass.ByteArrayVal), System.Text.Encoding.UTF8.GetString(tempbyteArray)).Build();
             //testQueryable = serviceQuery.GetQueryable(sourceQueryable);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 1);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 1);
 
@@ -1131,10 +1131,10 @@ namespace ServiceQuery.Xunit
             //var tempbyteArray = new byte[1] { 1 };
             //serviceQuery = ServiceQueryBuilder.New().IsEqual(nameof(TestClass.NullByteArrayVal), System.Text.Encoding.UTF8.GetString(tempbyteArray)).Build();
             //testQueryable = serviceQuery.GetQueryable(sourceQueryable);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 0);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 0);
 
@@ -1325,10 +1325,10 @@ namespace ServiceQuery.Xunit
             //var tempbyteArray = new byte[1] { 1 };
             //serviceQuery = ServiceQueryRequestBuilder.New().IsEqual(nameof(TestClass.NullByteArrayVal), System.Text.Encoding.UTF8.GetString(tempbyteArray)).Build();
             //testQueryable = serviceQuery.GetQueryable(sourceQueryable);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 0);
-            //result = await testQueryable.ToListAsync();
+            //result = await testQueryable.ToListAsync(TestContext.Current.CancellationToken);
             //Assert.NotNull(result);
             //Assert.True(result.Count == 0);
 

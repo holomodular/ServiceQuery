@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,8 +21,9 @@ namespace ServiceQuery
         /// <param name="serviceQuery"></param>
         /// <param name="queryable"></param>
         /// <param name="serviceQueryOptions"></param>
+        /// <param name="cancellationToken"></param>
         /// <returns></returns>
-        public static async Task<ServiceQueryResponse<T>> ExecuteAsync<T>(this IServiceQuery serviceQuery, IQueryable<T> queryable, ServiceQueryOptions serviceQueryOptions = null)
+        public static async Task<ServiceQueryResponse<T>> ExecuteAsync<T>(this IServiceQuery serviceQuery, IQueryable<T> queryable, ServiceQueryOptions serviceQueryOptions = null, CancellationToken cancellationToken = default)
         {
             try
             {
@@ -29,17 +31,17 @@ namespace ServiceQuery
                     return null;
 
                 // If in-memory list, call sync version instead
-                if (queryable is AsyncInMemoryQueryable<T>)
+                if (queryable is IAsyncInMemoryQueryable)
                     return serviceQuery.Execute<T>(queryable, serviceQueryOptions);
 
                 if (serviceQuery.IsAggregate())
                 {
-                    var aggregate = await ExecuteAggregateAsync<T>(serviceQuery, queryable, serviceQueryOptions);
+                    var aggregate = await ExecuteAggregateAsync<T>(serviceQuery, queryable, serviceQueryOptions, cancellationToken);
                     int? count = new Nullable<int>();
                     if (serviceQuery.IncludeCount)
                     {
                         var countquery = serviceQuery.Apply(queryable, serviceQueryOptions);
-                        count = await countquery.CountAsync();
+                        count = await countquery.CountAsync(cancellationToken);
                     }
                     return new ServiceQueryResponse<T>()
                     {
@@ -54,15 +56,15 @@ namespace ServiceQuery
                     int skip = ((serviceQuery.PageNumber - 1) * serviceQuery.PageSize);
                     return new ServiceQueryResponse<T>()
                     {
-                        Count = serviceQuery.IncludeCount ? await query.CountAsync() : 0,
-                        List = await query.Skip(skip).Take(serviceQuery.PageSize).ToListAsync()
+                        Count = serviceQuery.IncludeCount ? await query.CountAsync(cancellationToken) : new Nullable<int>(),
+                        List = await query.Skip(skip).Take(serviceQuery.PageSize).ToListAsync(cancellationToken)
                     };
                 }
                 else
                 {
                     return new ServiceQueryResponse<T>()
                     {
-                        Count = serviceQuery.IncludeCount ? await query.CountAsync() : 0
+                        Count = serviceQuery.IncludeCount ? await query.CountAsync(cancellationToken) : new Nullable<int>()
                     };
                 }
             }
@@ -79,9 +81,10 @@ namespace ServiceQuery
         /// <param name="serviceQuery"></param>
         /// <param name="queryable"></param>
         /// <param name="serviceQueryOptions"></param>
+        /// <param name="cancellationToken"></param>
         /// <returns></returns>
         /// <exception cref="ServiceQueryException"></exception>
-        public static async Task<double?> ExecuteAggregateAsync<T>(this IServiceQuery serviceQuery, IQueryable<T> queryable, ServiceQueryOptions serviceQueryOptions = null)
+        public static async Task<double?> ExecuteAggregateAsync<T>(this IServiceQuery serviceQuery, IQueryable<T> queryable, ServiceQueryOptions serviceQueryOptions = null, CancellationToken cancellationToken = default)
         {
             try
             {
@@ -116,7 +119,7 @@ namespace ServiceQuery
 
                 // Count doesn't require a property selector
                 if (filter.AggregateType == ServiceQueryAggregateType.Count)
-                    return await query.CountAsync();
+                    return await query.CountAsync(cancellationToken);
 
                 var param = Expression.Parameter(entityType, "x");
                 PropertyInfo prop = null;
@@ -171,16 +174,16 @@ namespace ServiceQuery
                     switch (filter.AggregateType)
                     {
                         case ServiceQueryAggregateType.Average:
-                            return Convert.ToDouble(await query.AverageAsync(decimalSelector));
+                            return Convert.ToDouble(await query.AverageAsync(decimalSelector, cancellationToken));
 
                         case ServiceQueryAggregateType.Maximum:
-                            return Convert.ToDouble(await query.MaxAsync(decimalSelector));
+                            return Convert.ToDouble(await query.MaxAsync(decimalSelector, cancellationToken));
 
                         case ServiceQueryAggregateType.Minimum:
-                            return Convert.ToDouble(await query.MinAsync(decimalSelector));
+                            return Convert.ToDouble(await query.MinAsync(decimalSelector, cancellationToken));
 
                         case ServiceQueryAggregateType.Sum:
-                            return Convert.ToDouble(await query.SumAsync(decimalSelector));
+                            return Convert.ToDouble(await query.SumAsync(decimalSelector, cancellationToken));
                     }
                 }
                 if (prop.PropertyType == typeof(decimal?))
@@ -189,25 +192,25 @@ namespace ServiceQuery
                     switch (filter.AggregateType)
                     {
                         case ServiceQueryAggregateType.Average:
-                            var aval = await query.AverageAsync(decimalNSelector);
+                            var aval = await query.AverageAsync(decimalNSelector, cancellationToken);
                             if (aval.HasValue)
                                 return Convert.ToDouble(aval.Value);
                             return null;
 
                         case ServiceQueryAggregateType.Maximum:
-                            var maval = await query.MaxAsync(decimalNSelector);
+                            var maval = await query.MaxAsync(decimalNSelector, cancellationToken);
                             if (maval.HasValue)
                                 return Convert.ToDouble(maval.Value);
                             return null;
 
                         case ServiceQueryAggregateType.Minimum:
-                            var mival = await query.MinAsync(decimalNSelector);
+                            var mival = await query.MinAsync(decimalNSelector, cancellationToken);
                             if (mival.HasValue)
                                 return Convert.ToDouble(mival.Value);
                             return null;
 
                         case ServiceQueryAggregateType.Sum:
-                            var sval = await query.SumAsync(decimalNSelector);
+                            var sval = await query.SumAsync(decimalNSelector, cancellationToken);
                             if (sval.HasValue)
                                 return Convert.ToDouble(sval.Value);
                             return null;
@@ -219,16 +222,16 @@ namespace ServiceQuery
                     switch (filter.AggregateType)
                     {
                         case ServiceQueryAggregateType.Average:
-                            return await query.AverageAsync(doubleSelector);
+                            return await query.AverageAsync(doubleSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(doubleSelector);
+                            return await query.MaxAsync(doubleSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(doubleSelector);
+                            return await query.MinAsync(doubleSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
-                            return await query.SumAsync(doubleSelector);
+                            return await query.SumAsync(doubleSelector, cancellationToken);
                     }
                 }
                 if (prop.PropertyType == typeof(double?))
@@ -237,16 +240,16 @@ namespace ServiceQuery
                     switch (filter.AggregateType)
                     {
                         case ServiceQueryAggregateType.Average:
-                            return await query.AverageAsync(doubleNSelector);
+                            return await query.AverageAsync(doubleNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(doubleNSelector);
+                            return await query.MaxAsync(doubleNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(doubleNSelector);
+                            return await query.MinAsync(doubleNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
-                            return await query.SumAsync(doubleNSelector);
+                            return await query.SumAsync(doubleNSelector, cancellationToken);
                     }
                 }
                 if (prop.PropertyType == typeof(Guid))
@@ -262,10 +265,10 @@ namespace ServiceQuery
                             throw new ServiceQueryException("average not supported on short");
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(shortSelector);
+                            return await query.MaxAsync(shortSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(shortSelector);
+                            return await query.MinAsync(shortSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
                             throw new ServiceQueryException("sum not supported on short");
@@ -280,10 +283,10 @@ namespace ServiceQuery
                             throw new ServiceQueryException("average not supported on short?");
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(shortNSelector);
+                            return await query.MaxAsync(shortNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(shortNSelector);
+                            return await query.MinAsync(shortNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
                             throw new ServiceQueryException("sum not supported on short?");
@@ -295,16 +298,16 @@ namespace ServiceQuery
                     switch (filter.AggregateType)
                     {
                         case ServiceQueryAggregateType.Average:
-                            return await query.AverageAsync(intSelector);
+                            return await query.AverageAsync(intSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(intSelector);
+                            return await query.MaxAsync(intSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(intSelector);
+                            return await query.MinAsync(intSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
-                            return await query.SumAsync(intSelector);
+                            return await query.SumAsync(intSelector, cancellationToken);
                     }
                 }
                 if (prop.PropertyType == typeof(int?))
@@ -313,16 +316,16 @@ namespace ServiceQuery
                     switch (filter.AggregateType)
                     {
                         case ServiceQueryAggregateType.Average:
-                            return await query.AverageAsync(intNSelector);
+                            return await query.AverageAsync(intNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(intNSelector);
+                            return await query.MaxAsync(intNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(intNSelector);
+                            return await query.MinAsync(intNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
-                            return await query.SumAsync(intNSelector);
+                            return await query.SumAsync(intNSelector, cancellationToken);
                     }
                 }
                 if (prop.PropertyType == typeof(long))
@@ -331,16 +334,16 @@ namespace ServiceQuery
                     switch (filter.AggregateType)
                     {
                         case ServiceQueryAggregateType.Average:
-                            return await query.AverageAsync(longSelector);
+                            return await query.AverageAsync(longSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(longSelector);
+                            return await query.MaxAsync(longSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(longSelector);
+                            return await query.MinAsync(longSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
-                            return await query.SumAsync(longSelector);
+                            return await query.SumAsync(longSelector, cancellationToken);
                     }
                 }
                 if (prop.PropertyType == typeof(long?))
@@ -349,16 +352,16 @@ namespace ServiceQuery
                     switch (filter.AggregateType)
                     {
                         case ServiceQueryAggregateType.Average:
-                            return await query.AverageAsync(longNSelector);
+                            return await query.AverageAsync(longNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(longNSelector);
+                            return await query.MaxAsync(longNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(longNSelector);
+                            return await query.MinAsync(longNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
-                            return await query.SumAsync(longNSelector);
+                            return await query.SumAsync(longNSelector, cancellationToken);
                     }
                 }
                 if (prop.PropertyType == typeof(sbyte))
@@ -370,10 +373,10 @@ namespace ServiceQuery
                             throw new ServiceQueryException("average not supported on sbyte");
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(sbyteSelector);
+                            return await query.MaxAsync(sbyteSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(sbyteSelector);
+                            return await query.MinAsync(sbyteSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
                             throw new ServiceQueryException("sum not supported on sbyte");
@@ -388,10 +391,10 @@ namespace ServiceQuery
                             throw new ServiceQueryException("average not supported on sbyte?");
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(sbyteNSelector);
+                            return await query.MaxAsync(sbyteNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(sbyteNSelector);
+                            return await query.MinAsync(sbyteNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
                             throw new ServiceQueryException("sum not supported on sbyte?");
@@ -403,16 +406,16 @@ namespace ServiceQuery
                     switch (filter.AggregateType)
                     {
                         case ServiceQueryAggregateType.Average:
-                            return await query.AverageAsync(singleSelector);
+                            return await query.AverageAsync(singleSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(singleSelector);
+                            return await query.MaxAsync(singleSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(singleSelector);
+                            return await query.MinAsync(singleSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
-                            return await query.SumAsync(singleSelector);
+                            return await query.SumAsync(singleSelector, cancellationToken);
                     }
                 }
                 if (prop.PropertyType == typeof(Single?))
@@ -421,16 +424,16 @@ namespace ServiceQuery
                     switch (filter.AggregateType)
                     {
                         case ServiceQueryAggregateType.Average:
-                            return await query.AverageAsync(singleNSelector);
+                            return await query.AverageAsync(singleNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(singleNSelector);
+                            return await query.MaxAsync(singleNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(singleNSelector);
+                            return await query.MinAsync(singleNSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
-                            return await query.SumAsync(singleNSelector);
+                            return await query.SumAsync(singleNSelector, cancellationToken);
                     }
                 }
                 if (prop.PropertyType == typeof(string))
@@ -444,10 +447,10 @@ namespace ServiceQuery
                             throw new ServiceQueryException("average not supported on UInt16");
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(uint16Selector);
+                            return await query.MaxAsync(uint16Selector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(uint16Selector);
+                            return await query.MinAsync(uint16Selector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
                             throw new ServiceQueryException("sum not supported on UInt16");
@@ -462,10 +465,10 @@ namespace ServiceQuery
                             throw new ServiceQueryException("average not supported on UInt16?");
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(uint16NSelector);
+                            return await query.MaxAsync(uint16NSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(uint16NSelector);
+                            return await query.MinAsync(uint16NSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
                             throw new ServiceQueryException("sum not supported on UInt16?");
@@ -480,10 +483,10 @@ namespace ServiceQuery
                             throw new ServiceQueryException("average not supported on UInt32");
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(uint32Selector);
+                            return await query.MaxAsync(uint32Selector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(uint32Selector);
+                            return await query.MinAsync(uint32Selector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
                             throw new ServiceQueryException("sum not supported on UInt32");
@@ -498,10 +501,10 @@ namespace ServiceQuery
                             throw new ServiceQueryException("average not supported on UInt32?");
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(uint32NSelector);
+                            return await query.MaxAsync(uint32NSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(uint32NSelector);
+                            return await query.MinAsync(uint32NSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
                             throw new ServiceQueryException("sum not supported on UInt32?");
@@ -516,10 +519,10 @@ namespace ServiceQuery
                             throw new ServiceQueryException("average not supported on UInt64");
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(uint64Selector);
+                            return await query.MaxAsync(uint64Selector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(uint64Selector);
+                            return await query.MinAsync(uint64Selector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
                             throw new ServiceQueryException("sum not supported on UInt64");
@@ -537,10 +540,10 @@ namespace ServiceQuery
                             throw new ServiceQueryException("average not supported on UInt64?");
 
                         case ServiceQueryAggregateType.Maximum:
-                            return await query.MaxAsync(uint64NSelector);
+                            return await query.MaxAsync(uint64NSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return await query.MinAsync(uint64NSelector);
+                            return await query.MinAsync(uint64NSelector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
                             throw new ServiceQueryException("sum not supported on UInt64?");
@@ -556,10 +559,10 @@ namespace ServiceQuery
                             throw new ServiceQueryException("average not supported on UInt128");
 
                         case ServiceQueryAggregateType.Maximum:
-                            return (double)await query.MaxAsync(uint128Selector);
+                            return (double)await query.MaxAsync(uint128Selector, cancellationToken);
 
                         case ServiceQueryAggregateType.Minimum:
-                            return (double)await query.MinAsync(uint128Selector);
+                            return (double)await query.MinAsync(uint128Selector, cancellationToken);
 
                         case ServiceQueryAggregateType.Sum:
                             throw new ServiceQueryException("sum not supported on UInt128");
@@ -574,13 +577,13 @@ namespace ServiceQuery
                             throw new ServiceQueryException("average not supported on UInt128?");
 
                         case ServiceQueryAggregateType.Maximum:
-                            var val = await query.MaxAsync(uint128NSelector);
+                            var val = await query.MaxAsync(uint128NSelector, cancellationToken);
                             if (val.HasValue)
                                 return (double)val.Value;
                             return null;
 
                         case ServiceQueryAggregateType.Minimum:
-                            var val2 = await query.MinAsync(uint128NSelector);
+                            var val2 = await query.MinAsync(uint128NSelector, cancellationToken);
                             if (val2.HasValue)
                                 return (double)val2.Value;
                             return null;

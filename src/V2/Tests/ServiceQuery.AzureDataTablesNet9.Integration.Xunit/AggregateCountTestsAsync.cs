@@ -38,23 +38,23 @@ namespace ServiceQuery.Xunit.Integration
             var azureOptions = new AzureDataTablesOptions() { DownloadAllRecordsForAggregate = true };
 
             serviceQuery = ServiceQueryBuilder.New().Count().Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 4);
             serviceQuery = ServiceQueryBuilder.New().Count().Build();
 
             serviceQuery = ServiceQueryBuilder.New().IsEqual(nameof(TestClass.IntVal), "1").Count().Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 1);
             serviceQuery = ServiceQueryBuilder.New().IsEqual(nameof(TestClass.IntVal), "1").Count().Build();
 
             serviceQuery = ServiceQueryBuilder.New().Count().Paging(1, 1000, true).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 4);
             Assert.True(response.Count == 4);
             serviceQuery = ServiceQueryBuilder.New().Count().Paging(1, 1000, true).Build();
 
             serviceQuery = ServiceQueryBuilder.New().IsEqual(nameof(TestClass.IntVal), "1").Count().Paging(1, 1000, true).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 1);
             Assert.True(response.Count == 1);
             serviceQuery = ServiceQueryBuilder.New().IsEqual(nameof(TestClass.IntVal), "1").Count().Paging(1, 1000, true).Build();
@@ -70,24 +70,24 @@ namespace ServiceQuery.Xunit.Integration
             var azureOptions = new AzureDataTablesOptions() { DownloadAllRecordsForAggregate = true };
 
             serviceQuery = ServiceQueryRequestBuilder.New().Count().Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 4);
             Assert.True(response.Count == null);
             serviceQuery = ServiceQueryRequestBuilder.New().Count().Build();
 
             serviceQuery = ServiceQueryRequestBuilder.New().IsEqual(nameof(TestClass.IntVal), "1").Count().Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 1);
             serviceQuery = ServiceQueryRequestBuilder.New().IsEqual(nameof(TestClass.IntVal), "1").Count().Build();
 
             serviceQuery = ServiceQueryRequestBuilder.New().Count().Paging(1, 1000, true).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 4);
             Assert.True(response.Count == 4);
             serviceQuery = ServiceQueryRequestBuilder.New().Count().Paging(1, 1000, true).Build();
 
             serviceQuery = ServiceQueryRequestBuilder.New().IsEqual(nameof(TestClass.IntVal), "1").Count().Paging(1, 1000, true).Build();
-            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions);
+            response = await serviceQuery.ExecuteAsync<AzureDataTablesTestClass>(_tableClient, serviceQueryOptions, azureOptions, TestContext.Current.CancellationToken);
             Assert.True(response.Aggregate == 1);
             Assert.True(response.Count == 1);
             serviceQuery = ServiceQueryRequestBuilder.New().IsEqual(nameof(TestClass.IntVal), "1").Count().Paging(1, 1000, true).Build();
