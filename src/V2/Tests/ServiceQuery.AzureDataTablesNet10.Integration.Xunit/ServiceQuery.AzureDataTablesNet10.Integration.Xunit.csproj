@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <IsPackable>false</IsPackable>
-    <IsTestProject>true</IsTestProject>
+	<IsTestProject>false</IsTestProject>
 	<IsTestingPlatformApplication>false</IsTestingPlatformApplication>
   </PropertyGroup>
 

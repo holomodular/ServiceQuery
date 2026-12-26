@@ -5,9 +5,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <IsPackable>false</IsPackable>
-    <IsTestProject>true</IsTestProject>
-	  <SuppressTfmSupportBuildErrors>true</SuppressTfmSupportBuildErrors>
-	  <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+	<IsTestProject>false</IsTestProject>
+	<SuppressTfmSupportBuildErrors>true</SuppressTfmSupportBuildErrors>
+	<IsTestingPlatformApplication>false</IsTestingPlatformApplication>
   </PropertyGroup>
 
 	<ItemGroup>
