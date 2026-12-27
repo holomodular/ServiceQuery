@@ -588,18 +588,38 @@ namespace ServiceQuery
                     if (filter.Values == null || filter.Values.Count != 1)
                         throw new ServiceQueryException("Contains comparison requires 1 value");
                     member = Expression.MakeMemberAccess(typeParam, p);
+
+                    if (p.PropertyType != typeof(string))
+                    {
+                        Type elementType = GetCollectionElementType(p.PropertyType);
+                        if (elementType != typeof(char) && elementType != typeof(string))
+                            throw new ServiceQueryException("Contains comparison requires a string or character collection");
+
+                        object elementValue = GetParsedCollectionElementType(elementType, filter.Values[0]);
+                        Expression collectionContainsExpression = Expression.Call(
+                            typeof(Enumerable),
+                            nameof(Enumerable.Contains),
+                            new[] { elementType },
+                            member,
+                            Expression.Constant(elementValue, elementType));
+
+                        if (!p.PropertyType.IsValueType)
+                        {
+                            var notNull = Expression.NotEqual(member, Expression.Constant(null, p.PropertyType));
+                            collectionContainsExpression = Expression.AndAlso(notNull, collectionContainsExpression);
+                        }
+
+                        return Expression.Lambda(collectionContainsExpression, typeParam) as Expression<Func<T, bool>>;
+                    }
+
                     constant = new Expression[] { Expression.Constant(filter.Values[0]) };
                     var containsCall = Expression.Call(member, StringContainsMethod, constant);
-                    if (p.PropertyType == typeof(string))
-                    {
-                        var second = Expression.Lambda(containsCall, typeParam) as Expression<Func<T, bool>>; ;
-                        var arg = Expression.Parameter(t, "x");
-                        member = Expression.MakeMemberAccess(arg, p);
-                        BinaryExpression exp = Expression.NotEqual(member, Expression.Constant(null, p.PropertyType));
-                        var first = Expression.Lambda<Func<T, bool>>(exp, arg);
-                        return first.And(second);
-                    }
-                    return Expression.Lambda(containsCall, typeParam) as Expression<Func<T, bool>>;
+                    var containsSecond = Expression.Lambda(containsCall, typeParam) as Expression<Func<T, bool>>; ;
+                    var containsArg = Expression.Parameter(t, "x");
+                    member = Expression.MakeMemberAccess(containsArg, p);
+                    BinaryExpression containsExp = Expression.NotEqual(member, Expression.Constant(null, p.PropertyType));
+                    var containsFirst = Expression.Lambda<Func<T, bool>>(containsExp, containsArg);
+                    return containsFirst.And(containsSecond);
 
                 case ServiceQueryCompareType.EndsWith:
                     if (filter.Properties == null || filter.Properties.Count != 1)
@@ -630,6 +650,17 @@ namespace ServiceQuery
                         throw new ServiceQueryException("Equal comparison requires 1 value");
                     member = Expression.MakeMemberAccess(typeParam, p);
                     constant = new Expression[] { Expression.Constant(GetParsedPropertyType(p, filter.Values[0]), p.PropertyType) };
+                    if (p.PropertyType == typeof(byte[]) || p.PropertyType == typeof(char[]))
+                    {
+                        var elementType = p.PropertyType.GetElementType();
+                        var sequenceEqual = Expression.Call(
+                            typeof(Enumerable),
+                            nameof(Enumerable.SequenceEqual),
+                            new[] { elementType },
+                            member,
+                            constant[0]);
+                        return Expression.Lambda(sequenceEqual, typeParam) as Expression<Func<T, bool>>;
+                    }
                     var equalsExp = Expression.Equal(member, constant[0]);
                     return Expression.Lambda(equalsExp, typeParam) as Expression<Func<T, bool>>;
 
@@ -685,6 +716,17 @@ namespace ServiceQuery
                         throw new ServiceQueryException("NotEqual comparison requires 1 value");
                     member = Expression.MakeMemberAccess(typeParam, p);
                     constant = new Expression[] { Expression.Constant(GetParsedPropertyType(p, filter.Values[0]), p.PropertyType) };
+                    if (p.PropertyType == typeof(byte[]) || p.PropertyType == typeof(char[]))
+                    {
+                        var elementType = p.PropertyType.GetElementType();
+                        var sequenceEqual = Expression.Call(
+                            typeof(Enumerable),
+                            nameof(Enumerable.SequenceEqual),
+                            new[] { elementType },
+                            member,
+                            constant[0]);
+                        return Expression.Lambda(Expression.Not(sequenceEqual), typeParam) as Expression<Func<T, bool>>;
+                    }
                     var noteEqualsExp = Expression.NotEqual(member, constant[0]);
                     return Expression.Lambda(noteEqualsExp, typeParam) as Expression<Func<T, bool>>;
             }
@@ -1020,6 +1062,8 @@ namespace ServiceQuery
                     return new char?();
                 return new char?(char.Parse(value));
             }
+            if (prop.PropertyType == typeof(char[]))
+                return (value ?? string.Empty).ToCharArray();
             if (prop.PropertyType == typeof(DateTime))
                 return DateTime.Parse(value, null, System.Globalization.DateTimeStyles.RoundtripKind);
             if (prop.PropertyType == typeof(DateTime?))
@@ -1156,6 +1200,30 @@ namespace ServiceQuery
             }
 #endif
             return value;
+        }
+
+        private static Type GetCollectionElementType(Type propertyType)
+        {
+            if (propertyType.IsArray)
+                return propertyType.GetElementType();
+            if (propertyType == typeof(string))
+                return null;
+            if (propertyType.IsGenericType && propertyType.GetGenericTypeDefinition() == typeof(IEnumerable<>))
+                return propertyType.GetGenericArguments()[0];
+
+            return propertyType.GetInterfaces()
+                .Where(x => x.IsGenericType && x.GetGenericTypeDefinition() == typeof(IEnumerable<>))
+                .Select(x => x.GetGenericArguments()[0])
+                .FirstOrDefault();
+        }
+
+        private static object GetParsedCollectionElementType(Type elementType, string value)
+        {
+            if (elementType == typeof(char))
+                return char.Parse(value);
+            if (elementType == typeof(string))
+                return value;
+            throw new ServiceQueryException("Contains comparison not supported for collection element type " + elementType);
         }
 
         /// <summary>

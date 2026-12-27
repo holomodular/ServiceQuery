@@ -15,6 +15,7 @@
 		<Compile Include="..\TestFiles\Core\AggregateMaximumTests.cs" Link="AggregateMaximumTests.cs" />
 		<Compile Include="..\TestFiles\Core\AggregateMinimumTests.cs" Link="AggregateMinimumTests.cs" />
 		<Compile Include="..\TestFiles\Core\AggregateSumTests.cs" Link="AggregateSumTests.cs" />
+		<Compile Include="..\TestFiles\Core\ArrayTests.cs" Link="ArrayTests.cs" />
 		<Compile Include="..\TestFiles\Core\BaseTest.cs" Link="BaseTest.cs" />
 		<Compile Include="..\TestFiles\Core\ComparisonBetweenTests.cs" Link="ComparisonBetweenTests.cs" />
 		<Compile Include="..\TestFiles\Core\ComparisonContainsTests.cs" Link="ComparisonContainsTests.cs" />
